@@ -1,0 +1,14 @@
+{
+  "name": "veil",
+  "version": "2.0.0",
+  "description": "End-to-end encrypted rooms and private DMs with a local AI assistant (Qwen via Ollama). Zero dependencies.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "online": "node online.js",
+    "test": "node test.js"
+  },
+  "engines": { "node": ">=18" },
+  "keywords": ["chat", "e2ee", "webcrypto", "ollama", "qwen", "cloudflare-tunnel"],
+  "license": "MIT"
+}

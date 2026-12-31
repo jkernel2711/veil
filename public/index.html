@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#07070c">
+  <meta name="color-scheme" content="dark light">
+  <title>Veil</title>
+  <link rel="icon" href="logo.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <div id="app" class="app">
+    <!-- ================= Rail ================= -->
+    <nav class="rail" aria-label="Main">
+      <button class="rail-logo" id="homeBtn" title="Veil home"><img src="logo.svg" alt="Veil" width="34" height="34"></button>
+      <div class="rail-nav">
+        <button class="rail-btn active" data-filter="all" title="All chats"><i data-icon="message"></i><span class="rail-dot" id="railUnread"></span></button>
+        <button class="rail-btn" data-filter="room" title="Rooms"><i data-icon="hash"></i></button>
+        <button class="rail-btn" data-filter="dm" title="Direct messages"><i data-icon="user"></i></button>
+      </div>
+      <div class="rail-spacer"></div>
+      <button class="rail-btn" id="contactBtn" title="Share my contact link"><i data-icon="userPlus"></i></button>
+      <button class="rail-btn" id="themeBtn" title="Toggle theme"><i data-icon="moon"></i></button>
+      <button class="rail-btn" id="settingsBtn" title="Settings"><i data-icon="settings"></i></button>
+      <button class="rail-me" id="meBtn" title="Your profile"><span class="avatar" id="meAvatar"></span></button>
+    </nav>
+
+    <!-- ================= Conversation list ================= -->
+    <aside class="list" aria-label="Conversations">
+      <header class="list-head">
+        <div class="list-title">
+          <img class="mobile-logo" src="logo.svg" alt="" width="28" height="28">
+          <h1>Chats</h1>
+        </div>
+        <div class="list-actions">
+          <button class="icon-btn mobile-only" id="mSettingsBtn" title="Settings"><i data-icon="settings"></i></button>
+          <button class="icon-btn accent" id="newBtn" title="New chat"><i data-icon="plus"></i></button>
+        </div>
+      </header>
+      <label class="search">
+        <i data-icon="search"></i>
+        <input id="searchInput" placeholder="Search chats" autocomplete="off" spellcheck="false">
+        <kbd>Ctrl K</kbd>
+      </label>
+      <div class="chips" role="tablist">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="unread">Unread</button>
+        <button class="chip" data-filter="room">Rooms</button>
+        <button class="chip" data-filter="dm">Direct</button>
+      </div>
+      <ul class="convs" id="convList"></ul>
+      <footer class="list-foot">
+        <span class="pill conn" id="connPill"><span class="dot"></span><span>Connecting</span></span>
+        <span class="pill ai" id="aiPill"><i data-icon="sparkles"></i><span>Qwen</span></span>
+      </footer>
+    </aside>
+
+    <!-- ================= Main ================= -->
+    <main class="main">
+      <section class="welcome" id="welcome">
+        <div class="welcome-inner">
+          <div class="orb" aria-hidden="true">
+            <div class="orb-ring"></div><div class="orb-ring r2"></div>
+            <img src="logo.svg" alt="" width="64" height="64">
+          </div>
+          <h2 class="hero">Talk freely.<br><span class="grad">Nobody else is listening.</span></h2>
+          <p class="lead">Rooms and private DMs, encrypted on your device before anything leaves it. The server only ever relays sealed envelopes.</p>
+          <div class="cta">
+            <button class="btn primary lg" id="wNewRoom"><i data-icon="plus"></i> Create a room</button>
+            <button class="btn lg" id="wJoin"><i data-icon="link"></i> Join with a link</button>
+            <button class="btn lg ghost" id="wContact"><i data-icon="userPlus"></i> Share my contact</button>
+          </div>
+          <div class="features">
+            <div class="feature"><span class="f-ico"><i data-icon="shield"></i></span><b>End-to-end encrypted</b><span>AES-256-GCM rooms. The key only travels inside the invite link.</span></div>
+            <div class="feature"><span class="f-ico"><i data-icon="key"></i></span><b>Private DMs</b><span>ECDH key pairs. Only the two of you can derive the key.</span></div>
+            <div class="feature"><span class="f-ico"><i data-icon="sparkles"></i></span><b>Local AI</b><span>Mention @qwen. It runs on the host machine, not a cloud.</span></div>
+            <div class="feature"><span class="f-ico"><i data-icon="timer"></i></span><b>Disappearing</b><span>Messages can wipe themselves from the server on a timer.</span></div>
+          </div>
+          <p class="welcome-foot" id="welcomeFoot"></p>
+        </div>
+      </section>
+
+      <section class="chat hidden" id="chat">
+        <header class="chat-head">
+          <button class="icon-btn mobile-only" id="backBtn" aria-label="Back"><i data-icon="back"></i></button>
+          <button class="chat-id" id="chatIdBtn" title="Conversation info">
+            <span class="chat-avatar" id="chatAvatar"></span>
+            <span class="chat-titles">
+              <b id="chatTitle">Room</b>
+              <small id="chatSub"></small>
+            </span>
+          </button>
+          <div class="chat-actions">
+            <span class="ttl-badge hidden" id="ttlBadge" title="Disappearing messages"><i data-icon="timer"></i><span></span></span>
+            <button class="icon-btn" id="searchMsgBtn" title="Search messages (Ctrl F)"><i data-icon="search"></i></button>
+            <button class="btn sm accent-soft" id="inviteBtn"><i data-icon="userPlus"></i><span class="hide-sm">Invite</span></button>
+            <button class="icon-btn" id="infoBtn" title="Details"><i data-icon="info"></i></button>
+          </div>
+        </header>
+
+        <div class="msg-search hidden" id="msgSearch">
+          <i data-icon="search"></i>
+          <input id="msgSearchInput" placeholder="Search in this chat" autocomplete="off">
+          <span class="count" id="msgSearchCount"></span>
+          <button class="icon-btn sm" id="msgSearchPrev" title="Previous"><i data-icon="up"></i></button>
+          <button class="icon-btn sm" id="msgSearchNext" title="Next"><i data-icon="down"></i></button>
+          <button class="icon-btn sm" id="msgSearchClose" title="Close"><i data-icon="x"></i></button>
+        </div>
+
+        <div class="messages" id="messages" tabindex="-1"></div>
+        <button class="jump hidden" id="jumpBtn" aria-label="Jump to latest"><i data-icon="arrowDown"></i><span id="jumpCount"></span></button>
+
+        <footer class="composer-wrap" id="composerWrap">
+          <div class="popup mention-pop hidden" id="mentionPop"></div>
+          <div class="bar hidden" id="contextBar">
+            <span class="bar-ico" id="contextIco"></span>
+            <div class="bar-text"><small id="contextLabel"></small><p id="contextText"></p></div>
+            <button class="icon-btn sm" id="contextCancel" aria-label="Cancel"><i data-icon="x"></i></button>
+          </div>
+          <div class="ai-tools hidden" id="aiTools">
+            <span class="label"><i data-icon="sparkles"></i> Rewrite</span>
+            <button data-tone="fix">Fix grammar</button>
+            <button data-tone="shorter">Shorter</button>
+            <button data-tone="nicer">Warmer</button>
+            <button data-tone="formal">Formal</button>
+            <button data-tone="funnier">Funnier</button>
+            <button data-tone="dramatic">Dramatic</button>
+          </div>
+          <form class="composer" id="composer" autocomplete="off">
+            <button type="button" class="icon-btn" id="attachBtn" title="Attach"><i data-icon="plus"></i></button>
+            <div class="input-wrap">
+              <textarea id="input" rows="1" placeholder="Message" spellcheck="true"></textarea>
+            </div>
+            <button type="button" class="icon-btn" id="emojiBtn" title="Emoji"><i data-icon="smile"></i></button>
+            <button type="button" class="icon-btn hide-xs" id="aiToolsBtn" title="Rewrite with AI"><i data-icon="sparkles"></i></button>
+            <button type="submit" class="send" id="sendBtn" aria-label="Send"><span class="s-send"><i data-icon="send"></i></span><span class="s-mic"><i data-icon="mic"></i></span></button>
+
+            <div class="recorder hidden" id="recorder">
+              <button type="button" class="icon-btn danger" id="recCancel" title="Discard"><i data-icon="trash"></i></button>
+              <span class="rec-dot"></span>
+              <span class="rec-time" id="recTime">0:00</span>
+              <div class="rec-wave" id="recWave"></div>
+              <button type="button" class="send rec-send" id="recSend" aria-label="Send voice note"><i data-icon="send"></i></button>
+            </div>
+          </form>
+          <input type="file" id="photoInput" accept="image/*" multiple hidden>
+          <input type="file" id="fileInput" multiple hidden>
+        </footer>
+        <div class="drop-zone hidden" id="dropZone"><div><i data-icon="upload"></i><b>Drop to send</b><span>Files are encrypted before upload</span></div></div>
+      </section>
+    </main>
+
+    <!-- ================= Info panel ================= -->
+    <aside class="info" id="info" aria-label="Details"></aside>
+  </div>
+
+  <!-- ================= Floating layers ================= -->
+  <div class="menu-pop hidden" id="menuPop" role="menu"></div>
+  <div class="emoji-pop hidden" id="emojiPop"></div>
+  <dialog class="dlg" id="dlg"></dialog>
+  <div class="lightbox hidden" id="lightbox">
+    <img alt="">
+    <div class="lb-bar"><button class="icon-btn" id="lbDownload" title="Download"><i data-icon="download"></i></button><button class="icon-btn" id="lbClose" title="Close"><i data-icon="x"></i></button></div>
+  </div>
+  <div class="toasts" id="toasts"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
